@@ -84,7 +84,7 @@ useEffect(() => {
     <nav
       aria-label="Main navigation"
       ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 p-2.5 bg-black/80 backdrop-blur-xl shadow-lg shadow-black/50 max-w-full`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 p-2.5 bg-transparent max-w-full`}
     >
         <div className="max-w-full px-2 lg:px-10 ">
           <div className="flex items-center justify-between h-10 lg:h-14  max-w-full">

@@ -53,11 +53,11 @@ export default function Hero() {
 
       // Main Hero animation
       tl.from(headingRef.current, {
-        filter: "blur(20px)",
-        opacity: 0,
         scale: 0.97,
+        filter: "blur(2px)",
+        opacity: 0,
         x: -20,
-        duration: 1.1,
+        duration: 1,
       })
         .from(
           badgeRef.current,
@@ -161,15 +161,15 @@ export default function Hero() {
         {/* CTA */}
         <div
           ref={ctaRef}
-          className="mt-6 relative md:top-0 top-20  flex flex-col sm:flex-row items-center justify-center gap-3"
+          className="mt-6 relative md:top-0 top-20 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
           <a
-                    
-          onClick={() => {
-            const isMobile = window.matchMedia("(max-width: 767px)").matches;
-            scrollToSection("#photoGrid", `${isMobile ? "bottom bottom" : "center bottom"}`);
-          }}
-
+            href="#photoGrid"
+            onClick={(e) => {
+              e.preventDefault();
+              const isMobile = window.matchMedia("(max-width: 767px)").matches;
+              scrollToSection("#photoGrid", isMobile ? "bottom bottom" : "center bottom");
+            }}
             className="group px-6 py-2 bg-black text-white transition-all duration-300 btn"
           >
             See Projects

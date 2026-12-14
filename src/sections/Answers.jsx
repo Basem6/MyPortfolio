@@ -66,9 +66,8 @@ export default function Answers() {
                     src={ropot}
                     alt="Robot illustration for the answers section"
                     loading="lazy"
-                    width="500"
-                    height="300"
-                    decoding="async"
+                    width="400"
+                    height="400"
                     className="w-full h-full object-cover grayscale hover:grayscale-0 hover:scale-105 cursor-pointer transition-transform duration-500 rounded"
                     />
                 </div>

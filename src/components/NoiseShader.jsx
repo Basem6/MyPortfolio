@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useRef, useState } from 'react';
 
 const PIXEL_BUDGET = 2.4e6;
@@ -315,9 +313,9 @@ const NoiseShader = ({
     maxRatio: clamp(maxDevicePixelRatio, 0.5, 3)
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
 
   useEffect(() => {
+    settingsRef.current = settings;
     wakeRef.current?.();
   });
 
@@ -336,7 +334,9 @@ const NoiseShader = ({
     });
     const chrome = gl ? link(gl, CHROME) : null;
     if (!gl || !chrome) return;
-    const fluid = Boolean(gl.getExtension('EXT_color_buffer_float'));
+    // Mobile renders a still background: no loop, no ripple, no intro.
+    const mobile = window.matchMedia('(max-width: 767px)').matches;
+    const fluid = !mobile && Boolean(gl.getExtension('EXT_color_buffer_float'));
     const sim = fluid ? link(gl, SIM) : null;
     const slope = fluid ? link(gl, SLOPE) : null;
 
@@ -351,7 +351,7 @@ const NoiseShader = ({
     const view = { yaw: 0, pitch: 0, vyaw: 0, vpitch: 0 };
     const strokes = [];
     let time = Math.random() * 40;
-    let presence = settingsRef.current.intro && !reduced && generation === 0 ? 0 : 1;
+    let presence = !mobile && settingsRef.current.intro && !reduced && generation === 0 ? 0 : 1;
     let energy = 0;
     let accumulator = 0;
     let raf = 0;
@@ -390,7 +390,7 @@ const NoiseShader = ({
       const cssHeight = Math.max(1, rect.height);
       const ratio = Math.min(
         window.devicePixelRatio || 1,
-        s.maxRatio,
+        mobile ? 1 : s.maxRatio,
         Math.sqrt(PIXEL_BUDGET / (cssWidth * cssHeight))
       );
       const width = Math.max(1, Math.round(cssWidth * ratio));
@@ -479,7 +479,7 @@ const NoiseShader = ({
       presence = Math.min(1, presence + dt / 1.8);
 
       const hovering = s.interactive && pointer.inside;
-      const reach = reduced ? 0 : s.tilt;
+      const reach = reduced || mobile ? 0 : s.tilt;
       const targetYaw = (hovering ? pointer.nx * 0.35 : 0.22 * Math.sin(time * 1.3)) * reach;
       const targetPitch = (hovering ? -pointer.ny * 0.28 : 0.16 * Math.sin(time * 0.9 + 1.7)) * reach;
       const stiffness = 36;
@@ -490,7 +490,7 @@ const NoiseShader = ({
       view.pitch += view.vpitch * dt;
 
       gl.bindVertexArray(vao);
-      if (slopeTarget) {
+      if (slopeTarget && (energy > 0.002 || strokes.length > 0)) {
         accumulator += dt;
         const steps = Math.min(4, Math.floor(accumulator / SIM_STEP));
         accumulator -= steps * SIM_STEP;
@@ -504,7 +504,7 @@ const NoiseShader = ({
       const settling =
         Math.abs(view.vyaw) + Math.abs(view.vpitch) > 1e-4 ||
         Math.abs(targetYaw - view.yaw) + Math.abs(targetPitch - view.pitch) > 1e-4;
-      const busy = s.speed > 0 || presence < 1 || settling || energy > 0.002 || strokes.length > 0;
+      const busy = !mobile && (s.speed > 0 || presence < 1 || settling || energy > 0.002 || strokes.length > 0);
       if (busy && visible && pageVisible) raf = requestAnimationFrame(frame);
     };
 
@@ -537,6 +537,7 @@ const NoiseShader = ({
     };
 
     const onPointerMove = event => {
+      if (mobile) return;
       const s = settingsRef.current;
       const spot = toGrid(event.clientX, event.clientY);
       pointer.nx = clamp(spot.nx, -1, 1);
@@ -565,6 +566,7 @@ const NoiseShader = ({
     };
 
     const onPointerDown = event => {
+      if (mobile) return;
       const s = settingsRef.current;
       const spot = toGrid(event.clientX, event.clientY);
       if (!spot.inside) return;

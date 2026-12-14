@@ -110,7 +110,7 @@ return (
         >
 
             <div
-            className="overflow-hidden card rounded-sm col-span-1 row-span-2 relative"
+            className="group/card overflow-hidden card rounded-sm col-span-1 row-span-2 relative"
             >
             <a
                 href="https://velora-dun-eta.vercel.app"
@@ -123,9 +123,6 @@ return (
                 src={volera}
                 alt="Velora e-commerce project screenshot"
                 loading="lazy"
-                decoding="async"
-                width="919"
-                height="918"
                 className="w-full h-full will-change-transform object-cover card grayscale hover:grayscale-0 hover:scale-110 transition duration-500"
                 />
 
@@ -152,7 +149,6 @@ return (
                 height="1280"
                 onMouseEnter={enterBigPhoto}
                 onMouseLeave={leave}
-                decoding="async"
                 className="w-full h-full  will-change-transform object-cover grayscale hover:grayscale-0 hover:scale-110 transition duration-500"
                 />
             </a>
@@ -163,7 +159,7 @@ return (
             {/* -------------------------------- */}
 
             <div
-            className="overflow-hidden card rounded-sm col-span-1 row-span-2 relative group"
+            className="group/card overflow-hidden card rounded-sm col-span-1 row-span-2 relative group"
             >
             <a
                 href="https://freelance-hub-c7ws.vercel.app"
@@ -176,7 +172,6 @@ return (
                 src={freelancerproject}
                 alt="Freelance Hub website project screenshot"
                 loading="lazy"
-                decoding="async"
                 className="w-full h-full will-change-transform card object-cover grayscale hover:grayscale-0 hover:scale-110 transition duration-500"
                 />
 
@@ -191,7 +186,7 @@ return (
             {/* Estate Hub */}
             {/* -------------------------------- */}
 
-            <div className="overflow-hidden card rounded-sm col-span-1 row-span-2 relative">
+            <div className="group/card overflow-hidden card rounded-sm col-span-1 row-span-2 relative">
             <a
                 href="https://estate-hub-bay.vercel.app/"
                 target="_self"
@@ -203,7 +198,6 @@ return (
                 src={estatehun}
                 alt="Estate Hub landing page project screenshot"
                 loading="lazy"
-                decoding="async"
                 className="w-full h-full will-change-transform card object-cover grayscale hover:grayscale-0 hover:scale-110 transition duration-500"
                 />
 
@@ -218,7 +212,7 @@ return (
             {/* Dashboard */}
             {/* -------------------------------- */}
 
-            <div className="overflow-hidden card rounded-sm col-span-1 row-span-2 relative">
+            <div className="group/card overflow-hidden card rounded-sm col-span-1 row-span-2 relative">
             <a
                 href="https://advance-dashboard-ol870lkod-basem6s-projects.vercel.app"
                 target="_self"
@@ -230,7 +224,6 @@ return (
                 src={dashboard}
                 alt="Advanced dashboard interface project screenshot"
                 loading="lazy"
-                decoding="async"
                 className="w-full h-full will-change-transform card object-cover grayscale hover:grayscale-0 hover:scale-110 transition duration-500"
                 />
 

@@ -51,7 +51,7 @@ export default function About() {
         </div>
 
         <div className="w-full md:w-300 md:h-150 overflow-hidden transition-all duration-500  rounded-lg grayscale hover:grayscale-0">
-          <img src={beso} alt="Basem Mahmoud" className="rounded" />
+          <img src={beso} loading="lazy" alt="Basem Mahmoud" className="rounded" />
         </div>
       </div>
     </section>

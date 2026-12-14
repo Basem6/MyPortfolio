@@ -119,12 +119,3 @@ will-change: transform;
 transform: translateY(-4px) rotate(-30deg);
 will-change: transform;
 }
-.card:hover .button__icon-svg:first-child {
-    transition: transform 0.3s ease-in-out;
-    transform: translate(150%, -150%);
-}
-
-.card:hover .button__icon-svg--copy{
-    transition: transform 0.3s ease-in-out 0.1s;
-    transform: translate(0);
-}

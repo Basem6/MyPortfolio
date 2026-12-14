@@ -10,7 +10,7 @@ This project showcases my skills, projects, and experience as a web developer.
 ---
 
 ## 🌐 Live Demo
-👉 [https://my-portfolio-xi-eight-28.vercel.app)
+👉 [https://basemmahmoud.dev/)
 
 ---
 
@@ -21,8 +21,7 @@ This project showcases my skills, projects, and experience as a web developer.
 - Tailwind CSS 🎨
 - JavaScript (ES6+)
 - GSAP Animations ✨ (if you used it)
-- React Router DOM
-- Vite / Next.js (choose one)
+- Vite
 
 ---
 
