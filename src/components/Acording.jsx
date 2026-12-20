@@ -47,7 +47,7 @@ const toggleAccordion = (index) => {
 };
 
 return (
-    <div className="flex flex-col gap-3.5 rounded-[30px] answer">
+    <div className="flex flex-col  gap-3.5 rounded-[30px] answer">
     {faqs.map((faq, index) => {
         const isOpen = openIndex === index;
         const answerId = `faq-answer-${index}`;
@@ -55,14 +55,14 @@ return (
         return (
         <div
             key={faq.question}
-            className="overflow-hidden rounded-[30px] bg-[#0f0f0f] text-white"
+            className="overflow-hidden   rounded-[30px] bg-[#0f0f0f] text-white"
         >
             <button
             type="button"
             onClick={() => toggleAccordion(index)}
             aria-expanded={isOpen}
             aria-controls={answerId}
-            className="flex w-full items-center justify-between gap-5 px-5 py-4 text-left"
+            className="flex w-full items-center cursor-pointer justify-between gap-5 px-5 py-4 text-left"
             >
             <span className="text-[18px] md:text-[26px]">
                 {faq.question}
